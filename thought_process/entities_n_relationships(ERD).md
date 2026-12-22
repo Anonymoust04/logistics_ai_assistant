@@ -42,8 +42,8 @@
 | street | | No | String | |
 | postcode | FK (postcode) | Yes | String | Not every place has one |
 | country_code | FK (country, and postcode with postcode) | No | String | Always present |
-| latitude | | Yes | String | Optional, for believable vehicle movement | 
-| longitude | | Yes | String | Optional |
+| latitude | | Yes | Number | Optional, for believable vehicle movement | 
+| longitude | | Yes | Number | Optional |
 
 The pair (`postcode`, `country_code`) references `postcode`. Because `country_code` is also stored in the same row, one column carries both the country link and the postcode link, so they cannot disagree.
 
@@ -135,8 +135,8 @@ A history table: one row per parcel event.
 |---|---|---|---|---|
 | transport_id | PK, FK (transport) | No | UUID | |
 | recorded_at | PK | No | DateTime | A value, not a foreign key |
-| latitude | | No | String | |
-| longitude | | No | String | |
+| latitude | | No | Number | |
+| longitude | | No | Number | |
 
 ### speed
 | Column | Key | Null | Datatype | Notes |
@@ -246,8 +246,8 @@ erDiagram
         String street 
         String postcode FK 
         String country_code FK 
-        String latitude 
-        String longitude 
+        Number latitude 
+        Number longitude 
     }
     client {
         UUID client_id PK 
@@ -317,8 +317,8 @@ erDiagram
     coordinates {
         UUID transport_id PK, FK
         DateTime recorded_at PK 
-        String latitude
-        String longitude
+        Number latitude
+        Number longitude
     }
     speed {
         UUID transport_id PK, FK 
