@@ -1,4 +1,70 @@
+-- Custom Data Types in the Form of Tables 
+CREATE TABLE hub_type (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO hub_type VALUES ('AIRPORT'), ('PORT'), ('OFFICE'), ('SORTING_CENTRE');
+
+CREATE TABLE address_type (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO address_type VALUES ('HOME'), ('BUSINESS'), ('THIRD_PARTY_OFFICE'), ('HUB');
+
+CREATE TABLE client_type (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO client_type VALUES ('PERSON'), ('BUSINESS');
+
+CREATE TABLE service_type (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO service_type VALUES ('EXPRESS'), ('STANDARD');
+
+CREATE TABLE delivery_status (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO delivery_status VALUES ('WAITING'), ('TRANSPORTING'), ('ARRIVED'), ('FAILED'), ('POSTPONED');
+
+CREATE TABLE event_type (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO event_type VALUES ('PICKED_UP'), ('ARRIVED_AT_HUB'), ('DEPARTED_HUB'), ('CUSTOMS_HOLD'), ('DELAYED'), ('OUT_FOR_DELIVERY'), ('DELIVERED'), ('DELIVERY_FAILED');
+
+CREATE TABLE delay_reason (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO delay_reason VALUES ('WEATHER'), ('CUSTOMS'), ('MECHANICAL'), ('ADDRESS_ISSUE'), ('OTHER');
+
+
 DROP TABLE IF EXISTS address;
+
+DROP TABLE IF EXISTS client;
+
+DROP TABLE IF EXISTS coordinates;
+
+DROP TABLE IF EXISTS country;
+
+DROP TABLE IF EXISTS delivery;
+
+DROP TABLE IF EXISTS hub;
+
+DROP TABLE IF EXISTS parcel;
+
+DROP TABLE IF EXISTS postcode;
+
+DROP TABLE IF EXISTS speed;
+
+DROP TABLE IF EXISTS staff;
+
+DROP TABLE IF EXISTS tracking_event;
+
+DROP TABLE IF EXISTS transport;
 
 -- country_code,country_name,region
 CREATE TABLE COUNTRY (
@@ -23,7 +89,7 @@ AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistan
 -- address_id,address_type,unit,building,street_number,street,postcode,country_code,latitude,longitude
 CREATE TABLE ADDRESS (
   address_id UUID PRIMARY KEY,
-  address_type VARCHAR2 (255) NOT NULL,
+  address_type VARCHAR2 (20) NOT NULL REFERENCES address_type(val),
   unit VARCHAR2 (255),
   building VARCHAR2 (255),
   street_number NUMBER (5),
@@ -38,7 +104,7 @@ AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistan
 -- client_id,client_type,name,contact_name,email,phone,address_id
 CREATE TABLE CLIENT (
   client_id UUID PRIMARY KEY,
-  client_type VARCHAR2 (255) NOT NULL,
+  client_type VARCHAR2 (20) NOT NULL REFERENCES client_type(val),
   name VARCHAR2 (255) NOT NULL,
   contact_name VARCHAR2 (255),
   email VARCHAR2 (255) NOT NULL,
@@ -56,7 +122,7 @@ CREATE TABLE PARCEL (
   fragile VARCHAR2 (50) NOT NULL,
   contents_description VARCHAR2 (255) NOT NULL,
   declared_value NUMBER (7,2),
-  service_type VARCHAR2 (50) NOT NULL
+  service_type VARCHAR2 (20) NOT NULL REFERENCES service_type(val)
 )
 AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\parcel.csv');
 
@@ -66,7 +132,7 @@ CREATE TABLE HUB (
   name VARCHAR2 (255) NOT NULL,
   email VARCHAR2 (100) NOT NULL,
   phone NUMBER (20) NOT NULL,
-  hub_type VARCHAR2 (255) NOT NULL,
+  hub_type VARCHAR2 (20) NOT NULL REFERENCES hub_type(val),
   address_id UUID NOT NULL,
   unlocode CHAR (5) 
 )
@@ -86,7 +152,7 @@ AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistan
 -- transport_id,transport_type,registration_number,registration_date,last_maintenance_date
 CREATE TABLE TRANSPORT (
   transport_id UUID PRIMARY KEY,
-  transport_type VARCHAR2 (50) NOT NULL,
+  transport_type VARCHAR2 (20) NOT NULL,
   registration_number VARCHAR2 (50) NOT NULL,
   registration_date TIMESTAMP NOT NULL,
   last_maintenance_date TIMESTAMP
@@ -102,7 +168,7 @@ CREATE TABLE DELIVERY (
   leg_number NUMBER (1) NOT NULL,
   transport_id UUID NOT NULL,
   driver_staff_id UUID,
-  status VARCHAR2 (255) NOT NULL,
+  status VARCHAR2 (20) NOT NULL REFERENCES delivery_status(val),
   origin_address_id UUID NOT NULL,
   destination_address_id UUID NOT NULL,
   departure_time TIMESTAMP NOT NULL,
@@ -117,9 +183,9 @@ CREATE TABLE TRACKING_EVENT (
   parcel_serial_id UUID NOT NULL,
   delivery_id UUID,
   hub_id UUID,
-  event_type VARCHAR2 (50) NOT NULL,
+  event_type VARCHAR2 (20) NOT NULL REFERENCES event_type(val),
   event_timestamp TIMESTAMP NOT NULL,
-  delay_reason VARCHAR2 (255)
+  delay_reason VARCHAR2 (20) REFERENCES delay_reason(val)
 )
 AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\tracking_event.csv');
 
@@ -145,64 +211,85 @@ AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistan
 
 ALTER TABLE POSTCODE
     ADD CONSTRAINT postcode_country_fk FOREIGN KEY ( country_code )
-        REFERENCES COUNTRY ( country_code );
+      REFERENCES COUNTRY ( country_code )
+      ON DELETE CASCADE;
+
+ALTER TABLE ADDRESS
+    ADD CONSTRAINT address_country_fk FOREIGN KEY ( country_code )
+      REFERENCES COUNTRY ( country_code )
+      ON DELETE CASCADE; 
 
 ALTER TABLE ADDRESS
     ADD CONSTRAINT address_postcode_fk FOREIGN KEY ( postcode, country_code )
-        REFERENCES POSTCODE ( postcode, country_code ); 
+      REFERENCES POSTCODE ( postcode, country_code )
+      ON DELETE CASCADE;
 
 ALTER TABLE PARCEL
     ADD CONSTRAINT parcel_sender_fk FOREIGN KEY ( sender_client_id )
-        REFERENCES CLIENT ( client_id );
+      REFERENCES CLIENT ( client_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE PARCEL
     ADD CONSTRAINT parcel_receiver_fk FOREIGN KEY ( receiver_client_id )
-        REFERENCES CLIENT ( client_id );
+      REFERENCES CLIENT ( client_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE HUB
     ADD CONSTRAINT hub_address_fk FOREIGN KEY ( address_id )
-        REFERENCES ADDRESS ( address_id );
+      REFERENCES ADDRESS ( address_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE STAFF 
     ADD CONSTRAINT staff_hub_fk FOREIGN KEY ( hub_id )
-      REFERENCES HUB ( hub_id );
+      REFERENCES HUB ( hub_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE DELIVERY
     ADD CONSTRAINT delivery_parcel_fk FOREIGN KEY ( parcel_serial_id )
-      REFERENCES PARCEL ( parcel_serial_id );
+      REFERENCES PARCEL ( parcel_serial_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE DELIVERY
     ADD CONSTRAINT delivery_transport_fk FOREIGN KEY ( transport_id )
-      REFERENCES TRANSPORT ( transport_id );
+      REFERENCES TRANSPORT ( transport_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE DELIVERY
     ADD CONSTRAINT delivery_staff_fk FOREIGN KEY ( driver_staff_id )
-      REFERENCES STAFF ( staff_id );
+      REFERENCES STAFF ( staff_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE DELIVERY
     ADD CONSTRAINT delivery_origin_fk FOREIGN KEY ( origin_address_id )
-      REFERENCES ADDRESS ( address_id );
+      REFERENCES ADDRESS ( address_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE DELIVERY
     ADD CONSTRAINT delivery_dest_fk FOREIGN KEY ( destination_address_id )
-      REFERENCES ADDRESS ( address_id );
+      REFERENCES ADDRESS ( address_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE TRACKING_EVENT
     ADD CONSTRAINT tracking_parcel_fk FOREIGN KEY ( parcel_serial_id )
-      REFERENCES PARCEL ( parcel_serial_id );
+      REFERENCES PARCEL ( parcel_serial_id )
+      ON DELETE CASCADE;
     
 ALTER TABLE TRACKING_EVENT
     ADD CONSTRAINT tracking_delivery_fk FOREIGN KEY ( delivery_id )
-      REFERENCES DELIVERY ( delivery_id );
+      REFERENCES DELIVERY ( delivery_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE TRACKING_EVENT
     ADD CONSTRAINT tracking_hub_fk FOREIGN KEY ( hub_id )
-      REFERENCES HUB ( hub_id );
+      REFERENCES HUB ( hub_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE COORDINATES
     ADD CONSTRAINT coordinates_transport FOREIGN KEY ( transport_id )
-      REFERENCES TRANSPORT ( transport_id );
+      REFERENCES TRANSPORT ( transport_id )
+      ON DELETE CASCADE;
 
 ALTER TABLE SPEED
     ADD CONSTRAINT speed_transport FOREIGN KEY ( transport_id )
-      REFERENCES TRANSPORT ( transport_id );
+      REFERENCES TRANSPORT ( transport_id )
+      ON DELETE CASCADE;
