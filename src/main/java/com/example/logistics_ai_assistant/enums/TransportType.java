@@ -2,13 +2,13 @@ package com.example.logistics_ai_assistant.enums;
 
 import java.util.NoSuchElementException;
 
-public enum TransportationType {
+public enum TransportType {
     VAN, 
     TRUCK, 
     CARGO_PLANE, 
     CARGO_SHIP;
 
-    public static TransportationType convertFromStr(String val){
+    public static TransportType convertFromStr(String val){
         switch (val){
             case "VAN" -> {
                 return VAN;
