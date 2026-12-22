@@ -1,4 +1,4 @@
-classpath:C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\logistics_ai_assistant\target\classes	1:9036447554389453dd62742602a835f874f029967dc53cd3fd9300e545bb4259
+classpath:C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\target\classes	3:92c7907b01393b831441ae8b93e6baa23eddf2f07478b1497a5978bae88063a2
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-starter-restclient\4.2.0\spring-boot-starter-restclient-4.2.0.jar	4784:1795110959000
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-starter\4.2.0\spring-boot-starter-4.2.0.jar	4766:1795110961000
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.2.0\spring-boot-starter-logging-4.2.0.jar	4741:1795110957000
@@ -48,7 +48,6 @@ classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-st
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-test\4.2.0\spring-boot-test-4.2.0.jar	210795:1795110962000
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.2.0\spring-boot-test-autoconfigure-4.2.0.jar	27861:1795110961000
 classpath:C:\Users\Just T\.m2\repository\com\jayway\jsonpath\json-path\3.0.0\json-path-3.0.0.jar	287913:1771785129000
-classpath:C:\Users\Just T\.m2\repository\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar	70255:1790088655000
 classpath:C:\Users\Just T\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar	131219:1770370700000
 classpath:C:\Users\Just T\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar	67380:1757591654000
 classpath:C:\Users\Just T\.m2\repository\net\minidev\json-smart\2.6.1\json-smart-2.6.1.jar	123245:1793696768000
@@ -79,3 +78,19 @@ classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-st
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-webmvc-test\4.2.0\spring-boot-webmvc-test-4.2.0.jar	45813:1795110962000
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-web-server\4.2.0\spring-boot-web-server-4.2.0.jar	185845:1795110962000
 classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.2.0\spring-boot-resttestclient-4.2.0.jar	35773:1795110950000
+classpath:C:\Users\Just T\.m2\repository\org\apache\commons\commons-csv\1.14.1\commons-csv-1.14.1.jar	60964:1795841473866
+classpath:C:\Users\Just T\.m2\repository\commons-io\commons-io\2.20.0\commons-io-2.20.0.jar	563971:1795841473992
+classpath:C:\Users\Just T\.m2\repository\commons-codec\commons-codec\1.22.1\commons-codec-1.22.1.jar	422738:1795841474005
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-h2console\4.2.0\spring-boot-h2console-4.2.0.jar	14054:1797858180415
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.2.0\spring-boot-starter-jdbc-4.2.0.jar	4768:1797856502710
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.2.0\spring-boot-jdbc-4.2.0.jar	205441:1797856505408
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-sql\4.2.0\spring-boot-sql-4.2.0.jar	36055:1797856506329
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-transaction\4.2.0\spring-boot-transaction-4.2.0.jar	21016:1797856506104
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-persistence\4.2.0\spring-boot-persistence-4.2.0.jar	16027:1797856503045
+classpath:C:\Users\Just T\.m2\repository\org\springframework\spring-tx\7.1.0\spring-tx-7.1.0.jar	293071:1797856504947
+classpath:C:\Users\Just T\.m2\repository\org\springframework\spring-jdbc\7.1.0\spring-jdbc-7.1.0.jar	491425:1797856506202
+classpath:C:\Users\Just T\.m2\repository\com\zaxxer\HikariCP\7.1.0\HikariCP-7.1.0.jar	172996:1797856502752
+classpath:C:\Users\Just T\.m2\repository\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar	70255:1790088655000
+classpath:C:\Users\Just T\.m2\repository\com\h2database\h2\2.5.252\h2-2.5.252.jar	2693360:1797858180994
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc-test\4.2.0\spring-boot-starter-jdbc-test-4.2.0.jar	4770:1797858180573
+classpath:C:\Users\Just T\.m2\repository\org\springframework\boot\spring-boot-jdbc-test\4.2.0\spring-boot-jdbc-test-4.2.0.jar	21155:1797858181040
