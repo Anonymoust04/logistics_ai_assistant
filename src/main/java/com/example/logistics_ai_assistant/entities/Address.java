@@ -1,4 +1,4 @@
-package com.example.logistics_ai_assistant;
+package com.example.logistics_ai_assistant.entities;
 
 import java.util.UUID;
 

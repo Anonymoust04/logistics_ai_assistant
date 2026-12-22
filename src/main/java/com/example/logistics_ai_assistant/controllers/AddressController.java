@@ -1,4 +1,4 @@
-package com.example.logistics_ai_assistant;
+package com.example.logistics_ai_assistant.controllers;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.example.logistics_ai_assistant.entities.Address;
 
 @RestController
 @RequestMapping("/api/address")
