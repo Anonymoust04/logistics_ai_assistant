@@ -23,6 +23,12 @@ CREATE TABLE service_type (
 
 INSERT INTO service_type VALUES ('EXPRESS'), ('STANDARD');
 
+CREATE TABLE transport_type (
+    val VARCHAR(20) PRIMARY KEY
+);
+
+INSERT INTO transport_type VALUES ('VAN'), ('TRUCK'), ('CARGO_PLANE'), ('CARGO_SHIP');
+
 CREATE TABLE delivery_status (
     val VARCHAR(20) PRIMARY KEY
 );
@@ -152,7 +158,7 @@ AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistan
 -- transport_id,transport_type,registration_number,registration_date,last_maintenance_date
 CREATE TABLE TRANSPORT (
   transport_id UUID PRIMARY KEY,
-  transport_type VARCHAR2 (20) NOT NULL,
+  transport_type VARCHAR2 (20) NOT NULL REFERENCES transport_type(val),
   registration_number VARCHAR2 (50) NOT NULL,
   registration_date TIMESTAMP NOT NULL,
   last_maintenance_date TIMESTAMP
