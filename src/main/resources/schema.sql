@@ -1,3 +1,26 @@
+-- Drop Tables in order from least depedendent to most dependent
+DROP TABLE IF EXISTS tracking_event;
+DROP TABLE IF EXISTS speed;
+DROP TABLE IF EXISTS coordinates;
+DROP TABLE IF EXISTS delivery;
+DROP TABLE IF EXISTS parcel;
+DROP TABLE IF EXISTS staff;
+DROP TABLE IF EXISTS hub;
+DROP TABLE IF EXISTS client;
+DROP TABLE IF EXISTS address;
+DROP TABLE IF EXISTS postcode;
+DROP TABLE IF EXISTS country;
+DROP TABLE IF EXISTS transport;
+
+DROP TABLE IF EXISTS hub_type;
+DROP TABLE IF EXISTS address_type;
+DROP TABLE IF EXISTS client_type;
+DROP TABLE IF EXISTS service_type;
+DROP TABLE IF EXISTS transport_type;
+DROP TABLE IF EXISTS delivery_status;
+DROP TABLE IF EXISTS event_type;
+DROP TABLE IF EXISTS delay_reason;
+
 -- Custom Data Types in the Form of Tables 
 CREATE TABLE hub_type (
     val VARCHAR(20) PRIMARY KEY
@@ -47,38 +70,13 @@ CREATE TABLE delay_reason (
 
 INSERT INTO delay_reason VALUES ('WEATHER'), ('CUSTOMS'), ('MECHANICAL'), ('ADDRESS_ISSUE'), ('OTHER');
 
-
-DROP TABLE IF EXISTS address;
-
-DROP TABLE IF EXISTS client;
-
-DROP TABLE IF EXISTS coordinates;
-
-DROP TABLE IF EXISTS country;
-
-DROP TABLE IF EXISTS delivery;
-
-DROP TABLE IF EXISTS hub;
-
-DROP TABLE IF EXISTS parcel;
-
-DROP TABLE IF EXISTS postcode;
-
-DROP TABLE IF EXISTS speed;
-
-DROP TABLE IF EXISTS staff;
-
-DROP TABLE IF EXISTS tracking_event;
-
-DROP TABLE IF EXISTS transport;
-
 -- country_code,country_name,region
 CREATE TABLE COUNTRY (
   country_code CHAR (2) PRIMARY KEY,
   country_name VARCHAR2 (255) NOT NULL,
   region VARCHAR2 (255) NOT NULL
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\country.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\country.csv');
 
 -- postcode,country_code,area,city,district,state
 CREATE TABLE POSTCODE (
@@ -89,8 +87,8 @@ CREATE TABLE POSTCODE (
   district VARCHAR2 (50) NOT NULL,
   state VARCHAR2 (50) NOT NULL,  
   PRIMARY KEY (postcode, country_code)
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\postcode.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\postcode.csv');
 
 -- address_id,address_type,unit,building,street_number,street,postcode,country_code,latitude,longitude
 CREATE TABLE ADDRESS (
@@ -104,8 +102,8 @@ CREATE TABLE ADDRESS (
   country_code CHAR (2) NOT NULL,
   latitude NUMBER (9,6),
   longitude NUMBER (9,6)
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\address.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\address.csv');
 
 -- client_id,client_type,name,contact_name,email,phone,address_id
 CREATE TABLE CLIENT (
@@ -116,8 +114,8 @@ CREATE TABLE CLIENT (
   email VARCHAR2 (255) NOT NULL,
   phone VARCHAR2 (20) NOT NULL,
   address_id UUID NOT NULL
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\client.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\client.csv');
 
 -- parcel_serial_id,sender_client_id,receiver_client_id,weight_kg,fragile,contents_description,declared_value,service_type
 CREATE TABLE PARCEL (
@@ -129,8 +127,8 @@ CREATE TABLE PARCEL (
   contents_description VARCHAR2 (255) NOT NULL,
   declared_value NUMBER (7,2),
   service_type VARCHAR2 (20) NOT NULL REFERENCES service_type(val)
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\parcel.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\parcel.csv');
 
 -- hub_id,name,email,phone,hub_type,address_id,unlocode
 CREATE TABLE HUB (
@@ -141,8 +139,8 @@ CREATE TABLE HUB (
   hub_type VARCHAR2 (20) NOT NULL REFERENCES hub_type(val),
   address_id UUID NOT NULL,
   unlocode CHAR (5) 
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\hub.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\hub.csv');
 
 -- staff_id,name,email,phone,hub_id,role
 CREATE TABLE STAFF (
@@ -152,8 +150,8 @@ CREATE TABLE STAFF (
   phone VARCHAR2 (20) NOT NULL,
   hub_id UUID NOT NULL,
   role VARCHAR2 (50) NOT NULL
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\staff.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\staff.csv');
 
 -- transport_id,transport_type,registration_number,registration_date,last_maintenance_date
 CREATE TABLE TRANSPORT (
@@ -162,8 +160,8 @@ CREATE TABLE TRANSPORT (
   registration_number VARCHAR2 (50) NOT NULL,
   registration_date TIMESTAMP NOT NULL,
   last_maintenance_date TIMESTAMP
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\transport.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\transport.csv');
 
 ALTER TABLE TRANSPORT ADD CONSTRAINT reg_num_uq UNIQUE ( registration_number );
 
@@ -180,8 +178,8 @@ CREATE TABLE DELIVERY (
   departure_time TIMESTAMP NOT NULL,
   expected_arrival_time TIMESTAMP NOT NULL,
   actual_arrival_time TIMESTAMP
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\delivery.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\delivery.csv');
 
 -- event_id,parcel_serial_id,delivery_id,hub_id,event_type,event_timestamp,delay_reason
 CREATE TABLE TRACKING_EVENT (
@@ -192,8 +190,8 @@ CREATE TABLE TRACKING_EVENT (
   event_type VARCHAR2 (20) NOT NULL REFERENCES event_type(val),
   event_timestamp TIMESTAMP NOT NULL,
   delay_reason VARCHAR2 (20) REFERENCES delay_reason(val)
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\tracking_event.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\tracking_event.csv');
 
 -- transport_id,recorded_at,latitude,longitude
 CREATE TABLE COORDINATES (
@@ -202,17 +200,17 @@ CREATE TABLE COORDINATES (
   latitude NUMBER (9,6) NOT NULL,
   longitude NUMBER (9,6) NOT NULL,
   PRIMARY KEY (transport_id, recorded_at)
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\coordinates.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\coordinates.csv');
 
 -- transport_id,recorded_at,speed_kmh
 CREATE TABLE SPEED (
-  transport_id,
+  transport_id UUID,
   recorded_at TIMESTAMP,
   speed_kmh NUMBER(5, 2) NOT NULL,
   PRIMARY KEY (transport_id,recorded_at)
-)
-AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\speed.csv');
+);
+-- AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\speed.csv');
 
 
 ALTER TABLE POSTCODE
@@ -291,11 +289,11 @@ ALTER TABLE TRACKING_EVENT
       ON DELETE CASCADE;
 
 ALTER TABLE COORDINATES
-    ADD CONSTRAINT coordinates_transport FOREIGN KEY ( transport_id )
+    ADD CONSTRAINT coordinates_transport_fk FOREIGN KEY ( transport_id )
       REFERENCES TRANSPORT ( transport_id )
       ON DELETE CASCADE;
 
 ALTER TABLE SPEED
-    ADD CONSTRAINT speed_transport FOREIGN KEY ( transport_id )
+    ADD CONSTRAINT speed_transport_fk FOREIGN KEY ( transport_id )
       REFERENCES TRANSPORT ( transport_id )
       ON DELETE CASCADE;
