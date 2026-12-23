@@ -19,7 +19,7 @@ public class Hub {
 
     private String email;
 
-    private int phone;
+    private String phone;
 
     private HubType HubType;
 

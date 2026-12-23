@@ -56,7 +56,7 @@ The pair (`postcode`, `country_code`) references `postcode`. Because `country_co
 | name | | No | String | Person or company name |
 | contact_name | | Yes | String | Contact person for a business |
 | email | | No | String | |
-| phone | | No | Number | |
+| phone | | No | String | |
 | address_id | FK (address) | No | UUID | |
 
 ### parcel
@@ -77,7 +77,7 @@ The pair (`postcode`, `country_code`) references `postcode`. Because `country_co
 | hub_id | PK | No | UUID | |
 | name | | No | String | |
 | email | | No | String | |
-| phone | | No | Number | |
+| phone | | No | String | |
 | hub_type | | No | Custom Hub Type | |
 | address_id | FK (address) | No | UUID | Address type must be HUB |
 | unlocode | | Yes | String | UN/LOCODE, e.g. MYKUL |
@@ -88,7 +88,7 @@ The pair (`postcode`, `country_code`) references `postcode`. Because `country_co
 | staff_id | PK | No | UUID | |
 | name | | No | String | |
 | email | | No | String | |
-| phone | | No | NUMBER | |
+| phone | | No | String | |
 | hub_id | FK (hub) | No | UUID | |
 | role | | No | String | |
 
@@ -256,7 +256,7 @@ erDiagram
         String name 
         String contact_name 
         String email 
-        Number phone
+        String phone
         String address_id FK 
     }
     parcel {
@@ -273,7 +273,7 @@ erDiagram
         UUID hub_id PK 
         String name  
         String email 
-        Number phone 
+        String phone 
         Custom_Hub_Type hub_type 
         UUID address_id FK 
         String unlocode
@@ -282,7 +282,7 @@ erDiagram
         UUID staff_id PK 
         String name 
         String email 
-        Number phone 
+        String phone 
         UUID hub_id FK 
         String role 
     }

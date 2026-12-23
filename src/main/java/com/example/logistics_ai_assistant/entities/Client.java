@@ -23,7 +23,7 @@ public class Client {
 
     private String email; 
 
-    private int phone;
+    private String phone;
 
     private UUID addressId;
 

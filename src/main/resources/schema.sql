@@ -114,7 +114,7 @@ CREATE TABLE CLIENT (
   name VARCHAR2 (255) NOT NULL,
   contact_name VARCHAR2 (255),
   email VARCHAR2 (255) NOT NULL,
-  phone NUMBER (20) NOT NULL,
+  phone VARCHAR2 (20) NOT NULL,
   address_id UUID NOT NULL
 )
 AS SELECT * FROM CSVREAD('C:\Users\Just T\Documents\GitHub\logistics_ai_assistant\datasets\client.csv');
@@ -137,7 +137,7 @@ CREATE TABLE HUB (
   hub_id UUID PRIMARY KEY,
   name VARCHAR2 (255) NOT NULL,
   email VARCHAR2 (100) NOT NULL,
-  phone NUMBER (20) NOT NULL,
+  phone VARCHAR2 (20) NOT NULL,
   hub_type VARCHAR2 (20) NOT NULL REFERENCES hub_type(val),
   address_id UUID NOT NULL,
   unlocode CHAR (5) 
