@@ -1,6 +1,6 @@
 package com.example.logistics_ai_assistant.entities;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.example.logistics_ai_assistant.enums.DelayReason;
@@ -25,7 +25,7 @@ public class TrackingEvent {
 
     private EventType eventType; 
 
-    private Date eventTimestamp;
+    private LocalDateTime eventTimestamp;
 
     private DelayReason delayReason; 
 

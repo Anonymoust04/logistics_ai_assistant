@@ -1,6 +1,6 @@
 package com.example.logistics_ai_assistant.entities;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import lombok.AllArgsConstructor;
@@ -14,7 +14,7 @@ public class Coordinates {
     
     private UUID transportId; 
 
-    private Date recordedAt;
+    private LocalDateTime recordedAt;
 
     private float latitude;
 

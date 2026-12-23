@@ -1,6 +1,6 @@
 package com.example.logistics_ai_assistant.entities;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.example.logistics_ai_assistant.enums.DeliveryStatus;
@@ -30,9 +30,10 @@ public class Delivery {
 
     private UUID destinationAddressId;
 
-    private Date departureTime; 
+    private LocalDateTime departureTime; 
 
-    private Date expectedArrivalTime; 
+    private LocalDateTime expectedArrivalTime; 
 
-    private Date actualArrivalTime; 
+    private LocalDateTime actualArrivalTime; 
+    
 }
