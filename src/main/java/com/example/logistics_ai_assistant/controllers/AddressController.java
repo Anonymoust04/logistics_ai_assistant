@@ -54,7 +54,7 @@ public class AddressController {
 
     // @ResponseStatus(HttpStatus.OK)
     @GetMapping("/get_all")
-    public List<Address> getAllAddresses() {
+    public List<Address> getAll() {
 
         String sql = "SELECT * FROM ADDRESS";
 
