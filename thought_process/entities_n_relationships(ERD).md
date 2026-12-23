@@ -57,7 +57,7 @@ The pair (`postcode`, `country_code`) references `postcode`. Because `country_co
 | contact_name | | Yes | String | Contact person for a business |
 | email | | No | String | |
 | phone | | No | Number | |
-| address_id | FK (address) | No | String | |
+| address_id | FK (address) | No | UUID | |
 
 ### parcel
 | Column | Key | Null | Datatype | Notes |

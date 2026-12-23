@@ -25,6 +25,6 @@ public class Client {
 
     private int phone;
 
-    private String addressId;
+    private UUID addressId;
 
 }
