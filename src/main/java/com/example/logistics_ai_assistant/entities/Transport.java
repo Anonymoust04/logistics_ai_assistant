@@ -1,6 +1,6 @@
 package com.example.logistics_ai_assistant.entities;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.UUID;
 
 import com.example.logistics_ai_assistant.enums.TransportType;
@@ -20,8 +20,8 @@ public class Transport {
 
     private String registrationNumber;
 
-    private LocalDateTime registrationDate;
+    private LocalDate registrationDate;
 
-    private LocalDateTime lastMaintainanceDate; 
+    private LocalDate lastMaintainanceDate; 
 
 }
