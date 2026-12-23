@@ -2,7 +2,7 @@ package com.example.logistics_ai_assistant.entities;
 
 import java.util.UUID;
 
-import com.example.logistics_ai_assistant.enums.ServiceType;
+import com.example.logistics_ai_assistant.enums.HubType;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
